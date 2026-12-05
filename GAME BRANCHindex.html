@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GameBranch — PC Hardware Benchmark & Mod Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <style>
+    :root {
+      --bg: #0c0714;
+      --bg-2: #110a1c;
+      --surface: #160e24;
+      --surface-2: #1f1531;
+      --border: #2b1f3f;
+      --border-2: #3d2e57;
+      --text: #fbf1ff;
+      --muted: #b3a3c7;
+      --dim: #7c6c95;
+      --accent: #ff8a4c;
+      --accent-ink: #1a0610;
+      --cyan: #ff4fa3;
+      --amber: #ffb547;
+      --green: #3ddc97;
+      --red: #ff5d6c;
+      --radius: 14px;
+      --maxw: 1160px;
+      --font: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      --display: "Unbounded", var(--font);
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 var(--font);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 { font-family: var(--display); line-height: 1.15; margin: 0; letter-spacing: -.02em; }
+    p { margin: 0; }
+    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(12, 7, 20, .88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header .container { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 16px; }
+    .logo {
+      font-family: var(--mono); font-weight: 700; font-size: 1.08rem;
+      display: flex; align-items: center; gap: 4px; cursor: pointer; user-select: none;
+    }
+    .logo b { color: var(--accent); }
+    .logo .cursor { width: 9px; height: 18px; background: var(--accent); margin-left: 4px; animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: .9rem;
+      border: 1px solid transparent; cursor: pointer; transition: all .15s; font-family: var(--font);
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--cyan)); color: #12040d; font-weight: 700; }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-ghost { background: var(--surface-2); border-color: var(--border-2); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .btn-danger { background: rgba(255, 93, 108, .15); border-color: rgba(255, 93, 108, .4); color: var(--red); }
+    .btn-sm { padding: 7px 12px; font-size: .82rem; border-radius: 8px; }
+
+    /* Hero */
+    .page-hero.sunset {
+      position: relative; overflow: hidden; isolation: isolate;
+      padding: 64px 0 80px;
+      background:
+        radial-gradient(60% 90% at 50% 120%, rgba(255, 150, 80, .52), transparent 70%),
+        linear-gradient(180deg, #0c0714 0%, #220a37 45%, #521350 82%, #7d1f58 100%);
+    }
+    .page-hero.sunset::after {
+      content: ""; position: absolute; inset: auto 0 0 0; height: 45%; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, rgba(12, 7, 20, 0), var(--bg));
+    }
+    .page-hero.sunset .container { position: relative; z-index: 2; }
+    .kicker { font: 500 .8rem/1 var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 12px; display: block; }
+    .page-hero h1 { font-size: clamp(2rem, 4.8vw, 3.2rem); margin: 12px 0 14px; }
+    .page-hero p { color: #e1d2ee; font-size: 1.05rem; max-width: 680px; }
+
+    /* Main Container */
+    .ck { max-width: var(--maxw); margin: -36px auto 0; padding: 0 20px 80px; position: relative; z-index: 3; }
+    .ck-grid { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 24px; align-items: start; }
+    @media (max-width: 980px) { .ck-grid { grid-template-columns: 1fr; } }
+
+    .ck-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .ck-panel + .ck-panel { margin-top: 16px; }
+    .ck-step { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font: 500 .78rem/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .ck-step b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg, var(--accent), var(--cyan)); color: var(--accent-ink); font-weight: 700; }
+
+    /* Targets */
+    .tg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 640px) { .tg-grid { grid-template-columns: repeat(2, 1fr); } }
+    .tg {
+      text-align: left; cursor: pointer; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+      color: var(--text); font: inherit; transition: all .15s;
+    }
+    .tg:hover { border-color: var(--border-2); transform: translateY(-1px); }
+    .tg strong { display: block; font: 600 .92rem/1.25 var(--display); }
+    .tg small { display: block; margin-top: 5px; color: var(--dim); font: .72rem/1.3 var(--mono); }
+    .tg[aria-pressed="true"] {
+      border-color: transparent;
+      background: linear-gradient(var(--surface-2), var(--surface-2)) padding-box, linear-gradient(120deg, var(--accent), var(--cyan)) border-box;
+      box-shadow: 0 10px 30px -14px rgba(255, 79, 163, .6);
+    }
+
+    /* Form Controls */
+    .ck-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .ck-row + .ck-row { margin-top: 18px; }
+    @media (max-width: 640px) { .ck-row { grid-template-columns: 1fr; } }
+    .ck-label { display: block; font: 500 .72rem/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--dim); margin-bottom: 8px; }
+    .ck-sel, .pick-input { height: 46px; }
+    .ck-sel {
+      -webkit-appearance: none; appearance: none; width: 100%; color: var(--text);
+      background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff8a4c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 14px;
+      border: 1px solid var(--border-2); border-radius: 10px; padding: 11px 38px 11px 14px;
+      font: 500 .94rem/1.3 var(--font); outline: none; cursor: pointer;
+    }
+    .ck-hint { margin-top: 8px; font: .74rem/1.4 var(--mono); color: var(--dim); }
+
+    /* RAM Slider */
+    .ram-field { margin-top: 18px; }
+    .ram-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 2px; }
+    .ram-val { display: flex; align-items: baseline; gap: 5px; padding: 3px 12px; border: 1px solid var(--border-2); border-radius: 999px; background: var(--surface); }
+    .ram-val input { width: 3.6ch; padding: 0; border: 0; background: none; outline: none; text-align: right; color: var(--text); font: 700 1rem/1.5 var(--display); }
+    .ram-val span { font: 600 .78rem var(--mono); color: var(--muted); }
+    .ram-range { --p: 33.3%; -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 30px; margin: 4px 0 0; background: transparent; cursor: pointer; }
+    .ram-range::-webkit-slider-runnable-track { height: 8px; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--cyan)) no-repeat 0 0 / var(--p) 100%, var(--surface-2); }
+    .ram-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -7px; border-radius: 50%; background: #fff; border: 5px solid var(--accent); box-shadow: 0 0 0 6px rgba(255, 138, 76, .16), 0 4px 12px rgba(0, 0, 0, .55); }
+    .ram-scale { position: relative; height: 18px; margin-top: 2px; font: 500 .7rem var(--mono); color: var(--dim); }
+    .ram-scale span { position: absolute; top: 0; transform: translateX(-50%); }
+    .ram-scale span:first-child { transform: none; left: 0 !important; }
+    .ram-scale span:last-child { transform: none; left: auto !important; right: 0; }
+    .ram-scale span.on { color: var(--accent); }
+
+    /* Picker */
+    .pick { position: relative; }
+    .pick-input {
+      width: 100%; color: var(--text);
+      background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff8a4c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 14px;
+      border: 1px solid var(--border-2); border-radius: 10px; padding: 11px 38px 11px 14px;
+      font: 500 .94rem/1.3 var(--font); outline: none; cursor: pointer; text-overflow: ellipsis;
+    }
+    .pick.open .pick-input { cursor: text; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 138, 76, .18); }
+    .pick-list {
+      position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); max-height: 300px; overflow-y: auto;
+      padding: 6px; background: var(--surface-2); border: 1px solid var(--border-2); border-radius: 12px;
+      box-shadow: 0 22px 44px -14px rgba(0, 0, 0, .85);
+    }
+    .pick-group { position: sticky; top: -6px; z-index: 1; margin: 0 -6px; padding: 9px 14px 6px; background: var(--surface-2); font: 600 .68rem/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+    .pick-opt { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; font-size: .9rem; color: var(--text); cursor: pointer; }
+    .pick-opt.active { background: rgba(255, 138, 76, .16); }
+    .pick-opt[aria-selected="true"] { color: var(--accent); font-weight: 600; }
+    .pick-opt[aria-selected="true"]::after { content: "✓"; margin-left: auto; }
+    .pick-empty { padding: 14px 10px; font-size: .86rem; color: var(--muted); }
+
+    /* Result Card */
+    .res {
+      position: sticky; top: 84px; overflow: hidden;
+      background: linear-gradient(165deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--border-2); border-radius: var(--radius); padding: 24px;
+    }
+    .res::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--cyan)); }
+    @media (max-width: 980px) { .res { position: static; } }
+    .res-top { display: flex; align-items: center; gap: 18px; }
+    .ring-wrap { position: relative; width: 120px; height: 120px; flex: none; }
+    .ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring-track { fill: none; stroke: var(--surface-2); stroke-width: 10; }
+    .ring-fill { fill: none; stroke: url(#ringGrad); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset .8s ease; }
+    .ring-label { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+    .ring-label strong { font: 700 1.25rem/1 var(--display); }
+    .ring-label small { color: var(--muted); font: .66rem var(--mono); margin-top: 4px; }
+
+    .verdict { font: 700 1.1rem/1.25 var(--display); }
+    .verdict.ok { color: var(--green); } .verdict.warn { color: var(--amber); } .verdict.bad { color: var(--red); }
+    .res-desc { color: var(--muted); font-size: .85rem; line-height: 1.5; margin: 6px 0 0; }
+    .fps-badge {
+      display: inline-block; margin-top: 10px; padding: 5px 10px; border-radius: 8px;
+      background: rgba(61, 220, 151, .12); border: 1px solid rgba(61, 220, 151, .3);
+      color: var(--green); font: 600 .8rem var(--mono);
+    }
+
+    .parts { margin-top: 22px; display: grid; gap: 14px; }
+    .part-head { display: flex; justify-content: space-between; align-items: baseline; }
+    .part-head strong { font: 600 .76rem var(--mono); text-transform: uppercase; letter-spacing: .07em; }
+    .part-head span { font: 600 .68rem var(--mono); text-transform: uppercase; }
+    .part-name { color: var(--dim); font-size: .78rem; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .meter { position: relative; height: 8px; margin-top: 7px; background: var(--bg); border: 1px solid var(--border); border-radius: 99px; }
+    .meter > i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 99px; transition: width .6s ease; }
+    .meter > i.ok { background: linear-gradient(90deg, #22a36d, var(--green)); }
+    .meter > i.warn { background: linear-gradient(90deg, #e08a1f, var(--amber)); }
+    .meter > i.bad { background: linear-gradient(90deg, #c63a4a, var(--red)); }
+    .meter > b { position: absolute; top: -5px; bottom: -5px; left: 62.5%; width: 2px; background: var(--text); opacity: .55; }
+    .c-ok { color: var(--green); } .c-warn { color: var(--amber); } .c-bad { color: var(--red); }
+
+    /* Store Cards Section (2:3 Aspect Ratio Cards) */
+    .store-section { margin-top: 56px; padding-top: 44px; border-top: 1px solid var(--border); }
+    .store-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .store-head h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); }
+    .store-head p { color: var(--muted); font-size: .95rem; margin-top: 6px; }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 340px));
+      gap: 28px;
+      justify-content: center;
+    }
+    .product-card {
+      background: var(--surface); border: 1px solid var(--border-2); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .product-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 20px 40px -18px rgba(255, 138, 76, .35); }
+
+    .poster-2-3 {
+      position: relative; width: 100%; aspect-ratio: 2 / 3;
+      background: linear-gradient(145deg, #1d0c30, #3e1149, #7d1f58);
+      overflow: hidden;
+    }
+    .poster-2-3 img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .poster-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(12, 7, 20, .82); backdrop-filter: blur(8px);
+      border: 1px solid var(--border-2); padding: 5px 10px; border-radius: 99px;
+      font: 600 .7rem var(--mono); color: var(--accent); text-transform: uppercase;
+    }
+
+    .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; gap: 12px; }
+    .card-title { font: 700 1.2rem/1.25 var(--display); }
+    .card-desc { color: var(--muted); font-size: .88rem; line-height: 1.5; flex: 1; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .price-tag { font: 700 1.3rem var(--display); color: var(--text); }
+    .price-tag small { font: 500 .75rem var(--mono); color: var(--muted); display: block; }
+
+    .unlocked-box {
+      background: rgba(61, 220, 151, .1); border: 1px solid rgba(61, 220, 151, .35);
+      border-radius: 10px; padding: 12px; margin-top: 8px;
+    }
+    .unlocked-box span { display: block; font: 600 .75rem var(--mono); color: var(--green); margin-bottom: 6px; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100; background: rgba(7, 3, 14, .84);
+      backdrop-filter: blur(8px); display: none; place-items: center; padding: 20px; overflow-y: auto;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: 100%; max-width: 460px; background: var(--surface); border: 1px solid var(--border-2);
+      border-radius: 16px; padding: 26px; position: relative; box-shadow: 0 30px 60px rgba(0,0,0,.85);
+      max-height: 90vh; overflow-y: auto;
+    }
+    .modal.wide { max-width: 820px; }
+    .modal-close {
+      position: absolute; top: 18px; right: 18px; background: var(--surface-2);
+      border: 1px solid var(--border-2); color: var(--muted); width: 32px; height: 32px;
+      border-radius: 8px; cursor: pointer; font-size: 1.1rem;
+    }
+    .modal h3 { font-size: 1.25rem; margin-bottom: 6px; }
+    .modal p.sub { color: var(--muted); font-size: .86rem; margin-bottom: 18px; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font: 500 .72rem var(--mono); text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .form-input {
+      width: 100%; padding: 11px 14px; background: var(--bg); border: 1px solid var(--border-2);
+      border-radius: 10px; color: var(--text); font: .92rem var(--font); outline: none;
+    }
+    .form-input:focus { border-color: var(--accent); }
+
+    .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 640px) { .admin-grid { grid-template-columns: 1fr; } }
+    .admin-item-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 200;
+      background: var(--surface-2); border: 1px solid var(--accent); color: var(--text);
+      padding: 12px 18px; border-radius: 10px; font: 500 .88rem var(--font);
+      box-shadow: 0 12px 30px rgba(0,0,0,.65); transform: translateY(120%); opacity: 0; transition: all .25s;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <!-- Tap 5 times on Logo to open Secret Admin Login -->
+      <div class="logo" id="secret-logo" style="gap:0;">
+        <b id="site-brand-prefix">GAME</b><span id="site-brand-suffix">BRANCH</span><span class="cursor"></span>
+      </div>
+
+      <div class="nav-actions">
+        <span id="user-badge" style="font: .8rem var(--mono); color: var(--muted); display: none;"></span>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-auth-top" onclick="openAuthModal()">Login</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="page-hero sunset">
+      <div class="container">
+        <span class="kicker" id="hero-kicker">PC Performance & Mod Hub</span>
+        <h1 id="hero-title">Can Your PC Run GTA 6?</h1>
+        <p id="hero-subtitle">Check estimated FPS and hardware compatibility from 1080p Low to 4K Ultra, then unlock verified PC editions and custom mod packs.</p>
+      </div>
+    </section>
+
+    <div class="ck">
+      <!-- Benchmark Tool -->
+      <div class="ck-grid">
+        <div>
+          <section class="ck-panel">
+            <h2 class="ck-step"><b>1</b>Performance target</h2>
+            <div class="tg-grid" id="targets" role="group">
+              <button type="button" class="tg" data-v="1080p-low" aria-pressed="true"><strong>1080p Low</strong><small>30–60 FPS · minimum</small></button>
+              <button type="button" class="tg" data-v="series-s" aria-pressed="false"><strong>Series S parity</strong><small>1080p · 30 FPS</small></button>
+              <button type="button" class="tg" data-v="1080p-high" aria-pressed="false"><strong>1080p High</strong><small>60 FPS solid</small></button>
+              <button type="button" class="tg" data-v="xbox-parity" aria-pressed="false"><strong>Series X parity</strong><small>Dynamic 4K · 30 FPS</small></button>
+              <button type="button" class="tg" data-v="1440p-high" aria-pressed="false"><strong>1440p High</strong><small>60 FPS</small></button>
+              <button type="button" class="tg" data-v="4k-ultra" aria-pressed="false"><strong>4K Ultra</strong><small>60+ FPS</small></button>
+            </div>
+          </section>
+
+          <section class="ck-panel">
+            <h2 class="ck-step"><b>2</b>Your PC Specs</h2>
+            <div class="ck-row">
+              <div>
+                <label class="ck-label" for="gpu-input">Graphics card (GPU)</label>
+                <div class="pick" id="gpu-pick">
+                  <input class="pick-input" id="gpu-input" type="text" autocomplete="off" spellcheck="false" data-ph="Type to search, e.g. 4060 or 7800 XT">
+                  <div class="pick-list" id="gpu-list" hidden></div>
+                </div>
+                <select id="gpu" hidden>
+                  <optgroup label="NVIDIA RTX 50 Series">
+                    <option value="254|32|575">RTX 5090 (32 GB)</option>
+                    <option value="170|16|360">RTX 5080 (16 GB)</option>
+                    <option value="152|16|300">RTX 5070 Ti (16 GB)</option>
+                    <option value="122|12|250">RTX 5070 (12 GB)</option>
+                    <option value="90|16|180">RTX 5060 Ti 16GB</option>
+                    <option value="74|8|145">RTX 5060 (8 GB)</option>
+                  </optgroup>
+                  <optgroup label="NVIDIA RTX 40 Series">
+                    <option value="200|24|450">RTX 4090 (24 GB)</option>
+                    <option value="160|16|320">RTX 4080 Super (16 GB)</option>
+                    <option value="156|16|320">RTX 4080 (16 GB)</option>
+                    <option value="140|16|285">RTX 4070 Ti Super (16 GB)</option>
+                    <option value="120|12|220">RTX 4070 Super (12 GB)</option>
+                    <option value="102|12|200">RTX 4070 (12 GB)</option>
+                    <option value="75|16|165">RTX 4060 Ti 16GB</option>
+                    <option value="74|8|160">RTX 4060 Ti 8GB</option>
+                    <option value="58|8|115">RTX 4060 (8 GB)</option>
+                  </optgroup>
+                  <optgroup label="NVIDIA RTX 30 Series">
+                    <option value="128|24|450">RTX 3090 Ti (24 GB)</option>
+                    <option value="116|24|350">RTX 3090 (24 GB)</option>
+                    <option value="112|12|350">RTX 3080 Ti (12 GB)</option>
+                    <option value="102|10|320">RTX 3080 10GB</option>
+                    <option value="84|8|290">RTX 3070 Ti (8 GB)</option>
+                    <option value="78|8|220">RTX 3070 (8 GB)</option>
+                    <option value="68|8|200">RTX 3060 Ti (8 GB)</option>
+                    <option value="48|12|170">RTX 3060 12GB</option>
+                    <option value="44|8|170" selected>RTX 3060 8GB</option>
+                    <option value="32|8|130">RTX 3050 8GB</option>
+                    <option value="24|6|70">RTX 3050 6GB</option>
+                  </optgroup>
+                  <optgroup label="NVIDIA RTX 20 & GTX Series">
+                    <option value="76|11|250">RTX 2080 Ti (11 GB)</option>
+                    <option value="52|8|215">RTX 2070 Super (8 GB)</option>
+                    <option value="38|6|160">RTX 2060 (6 GB)</option>
+                    <option value="50|11|250">GTX 1080 Ti (11 GB)</option>
+                    <option value="28|6|125">GTX 1660 Ti / Super (6 GB)</option>
+                    <option value="15|4|75">GTX 1650 (4 GB)</option>
+                    <option value="20|6|120">GTX 1060 6GB</option>
+                    <option value="14|4|75">GTX 1050 Ti (4 GB)</option>
+                  </optgroup>
+                  <optgroup label="AMD Radeon RX 9000 / 7000 / 6000">
+                    <option value="150|16|304">RX 9070 XT (16 GB)</option>
+                    <option value="136|16|220">RX 9070 (16 GB)</option>
+                    <option value="160|24|355">RX 7900 XTX (24 GB)</option>
+                    <option value="140|20|315">RX 7900 XT (20 GB)</option>
+                    <option value="108|16|263">RX 7800 XT (16 GB)</option>
+                    <option value="90|12|245">RX 7700 XT (12 GB)</option>
+                    <option value="56|8|165">RX 7600 (8 GB)</option>
+                    <option value="102|16|300">RX 6800 XT (16 GB)</option>
+                    <option value="70|12|230">RX 6700 XT (12 GB)</option>
+                    <option value="46|8|132">RX 6600 (8 GB)</option>
+                    <option value="20|8|185">RX 580 8GB</option>
+                  </optgroup>
+                  <optgroup label="Intel Arc & Laptop GPUs">
+                    <option value="66|12|190">Arc B580 (12 GB)</option>
+                    <option value="52|16|225">Arc A770 (16 GB)</option>
+                    <option value="140|16|0">RTX 4090 Laptop (16 GB)</option>
+                    <option value="76|8|0">RTX 4070 Laptop (8 GB)</option>
+                    <option value="66|8|0">RTX 4060 Laptop (8 GB)</option>
+                    <option value="54|6|0">RTX 4050 Laptop (6 GB)</option>
+                    <option value="50|6|0">RTX 3060 Laptop (6 GB)</option>
+                    <option value="30|4|0">RTX 3050 Laptop (4 GB)</option>
+                    <option value="24|4|0">Radeon 780M (ROG Ally / Legion Go)</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <div>
+                <label class="ck-label" for="cpu-input">Processor (CPU)</label>
+                <div class="pick" id="cpu-pick">
+                  <input class="pick-input" id="cpu-input" type="text" autocomplete="off" spellcheck="false" data-ph="Type to search, e.g. 5600X or 13600K">
+                  <div class="pick-list" id="cpu-list" hidden></div>
+                </div>
+                <select id="cpu" hidden>
+                  <optgroup label="AMD Ryzen 9000 Series">
+                    <option value="107|162">Ryzen 7 9800X3D (8C/16T)</option>
+                    <option value="105|230">Ryzen 9 9950X3D (16C/32T)</option>
+                    <option value="86|88">Ryzen 7 9700X (8C/16T)</option>
+                    <option value="85|88">Ryzen 5 9600X (6C/12T)</option>
+                  </optgroup>
+                  <optgroup label="AMD Ryzen 7000 Series">
+                    <option value="98|162">Ryzen 7 7800X3D (8C/16T)</option>
+                    <option value="96|162">Ryzen 9 7950X3D (16C/32T)</option>
+                    <option value="83|142">Ryzen 7 7700X (8C/16T)</option>
+                    <option value="81|142">Ryzen 5 7600X (6C/12T)</option>
+                    <option value="78|88">Ryzen 5 7500F (6C/12T)</option>
+                  </optgroup>
+                  <optgroup label="AMD Ryzen 5000 & 3000 Series">
+                    <option value="85|142">Ryzen 7 5800X3D (8C/16T)</option>
+                    <option value="81|142">Ryzen 7 5700X3D (8C/16T)</option>
+                    <option value="68|142">Ryzen 7 5800X (8C/16T)</option>
+                    <option value="65|88" selected>Ryzen 5 5600X (6C/12T)</option>
+                    <option value="64|88">Ryzen 5 5600 (6C/12T)</option>
+                    <option value="57|88">Ryzen 5 5500 (6C/12T)</option>
+                    <option value="51|88">Ryzen 5 3600 (6C/12T)</option>
+                  </optgroup>
+                  <optgroup label="Intel Core Ultra / 14th / 13th Gen">
+                    <option value="88|250">Core Ultra 9 285K (24C)</option>
+                    <option value="85|250">Core Ultra 7 265K (20C)</option>
+                    <option value="94|253">Core i9-14900K / KF</option>
+                    <option value="91|253">Core i7-14700K / KF</option>
+                    <option value="85|181">Core i5-14600K / KF</option>
+                    <option value="83|181">Core i5-13600K / KF</option>
+                    <option value="72|148">Core i5-14400F / 13400F</option>
+                  </optgroup>
+                  <optgroup label="Intel Core 12th / 11th / 10th Gen">
+                    <option value="85|241">Core i9-12900K / KF</option>
+                    <option value="81|190">Core i7-12700K / KF</option>
+                    <option value="68|117">Core i5-12400F / 12400</option>
+                    <option value="58|89">Core i3-12100F</option>
+                    <option value="60|154">Core i5-11400F</option>
+                    <option value="51|134">Core i5-10400F</option>
+                  </optgroup>
+                  <optgroup label="Laptop CPUs">
+                    <option value="85|0">Core i9-14900HX / 13980HX</option>
+                    <option value="78|0">Core i7-14700HX / 13700HX</option>
+                    <option value="68|0">Ryzen 7 7840HS / 8845HS</option>
+                    <option value="65|0">Core i7-13700H / 12700H</option>
+                    <option value="57|0">Core i5-12500H / 13500H</option>
+                    <option value="54|0">Ryzen 5 5600H / 7535HS</option>
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+
+            <div class="ram-field">
+              <div class="ram-head">
+                <label class="ck-label" for="ram-range">System RAM</label>
+                <label class="ram-val"><input type="number" id="ram-own" min="2" max="1024" step="1" value="16"><span>GB</span></label>
+              </div>
+              <input type="range" class="ram-range" id="ram-range" min="0" max="12" step="1" value="4">
+              <div class="ram-scale">
+                <span data-i="0">4</span><span data-i="2">8</span><span data-i="4">16</span><span data-i="7">32</span><span data-i="10">64</span><span data-i="12">128</span>
+              </div>
+            </div>
+
+            <div class="ck-row">
+              <div>
+                <label class="ck-label" for="ram-type">RAM type & speed</label>
+                <select id="ram-type" class="ck-sel">
+                  <option value="ddr5-fast">DDR5 6000 MHz+</option>
+                  <option value="ddr5-base">DDR5 4800–5600 MHz</option>
+                  <option value="ddr4-fast" selected>DDR4 3200–3600 MHz</option>
+                  <option value="ddr4-slow">DDR4 2133–2666 (slow)</option>
+                </select>
+              </div>
+              <div>
+                <label class="ck-label" for="storage">Storage & free space</label>
+                <select id="storage" class="ck-sel">
+                  <option value="nvme-500">NVMe Gen 4/5 · 500 GB+ free</option>
+                  <option value="nvme-350" selected>NVMe Gen 3 · 350 GB+ free</option>
+                  <option value="sata-350">SATA SSD · 350 GB+ free</option>
+                  <option value="ssd-250">SSD · only 250 GB free</option>
+                  <option value="hdd">HDD (stutter city)</option>
+                </select>
+                <p class="ck-hint">Game ~208 GB + shader cache ≈ 350 GB total</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Benchmark Result Card -->
+        <aside class="res" id="result">
+          <div class="res-top">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 160 160">
+                <defs>
+                  <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ff8a4c"/>
+                    <stop offset="100%" stop-color="#ff4fa3"/>
+                  </linearGradient>
+                </defs>
+                <circle class="ring-track" cx="80" cy="80" r="70"/>
+                <circle class="ring-fill" id="ring" cx="80" cy="80" r="70" stroke-dasharray="439.82" stroke-dashoffset="439.82"/>
+              </svg>
+              <div class="ring-label"><strong id="ring-pct">—</strong><small>of target</small></div>
+            </div>
+            <div>
+              <div class="verdict ok" id="vd-title">Checking…</div>
+              <p class="res-desc" id="vd-desc"></p>
+              <div class="fps-badge" id="fps-est">Est. ~45–60 FPS</div>
+            </div>
+          </div>
+
+          <div class="parts">
+            <div class="part">
+              <div class="part-head"><strong>GPU</strong><span id="p-gpu-tag"></span></div>
+              <div class="part-name" id="p-gpu-name"></div>
+              <div class="meter"><i id="p-gpu-bar"></i><b></b></div>
+            </div>
+            <div class="part">
+              <div class="part-head"><strong>CPU</strong><span id="p-cpu-tag"></span></div>
+              <div class="part-name" id="p-cpu-name"></div>
+              <div class="meter"><i id="p-cpu-bar"></i><b></b></div>
+            </div>
+            <div class="part">
+              <div class="part-head"><strong>RAM</strong><span id="p-ram-tag"></span></div>
+              <div class="part-name" id="p-ram-name"></div>
+              <div class="meter"><i id="p-ram-bar"></i><b></b></div>
+            </div>
+            <div class="part">
+              <div class="part-head"><strong>Storage</strong><span id="p-sto-tag"></span></div>
+              <div class="part-name" id="p-sto-name"></div>
+              <div class="meter"><i id="p-sto-bar"></i><b></b></div>
+            </div>
+          </div>
+          <div class="vram-box" id="vram-box" hidden style="background: rgba(255,181,71,.08); border: 1px solid rgba(255,181,71,.3); border-radius: 10px; padding: 10px 12px; margin-top: 14px; font-size: .82rem; color: var(--muted);">
+            <strong style="color: var(--amber);">VRAM:</strong> <span id="vram-msg"></span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Store Cards Section (2:3 Posters) -->
+      <section class="store-section" id="store">
+        <div class="store-head">
+          <div>
+            <span class="kicker">Verified Checkout</span>
+            <h2>GTA 6 PC & Custom Mods</h2>
+            <p>Instant download access unlocks automatically right after secure payment confirmation..</p>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="cards-container">
+          <!-- Cards dynamically rendered from backend sheet / cache -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- User Login Modal (Simple Gmail + Password, No OTP) -->
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal">
+      <button type="button" class="modal-close" onclick="closeModal('auth-modal')">×</button>
+      <h3>Login to Continue</h3>
+      <p class="sub">Enter your Gmail and create or enter a password to proceed with checkout and unlock downloads.</p>
+      <form onsubmit="handleUserAuth(event)">
+        <div class="form-group">
+          <label>Gmail Address</label>
+          <input type="email" id="auth-email" class="form-input" placeholder="you@gmail.com" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="auth-pass" class="form-input" placeholder="Create or enter password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">Login & Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Secret Admin Login Modal (Triggered by 5 taps on Logo) -->
+  <div class="modal-backdrop" id="admin-login-modal">
+    <div class="modal">
+      <button type="button" class="modal-close" onclick="closeModal('admin-login-modal')">×</button>
+      <h3>Admin Authentication</h3>
+      <p class="sub">Password is verified securely against your Google Sheet config—never exposed in frontend code.</p>
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="form-group">
+          <label>Admin Password</label>
+          <input type="password" id="admin-pass-input" class="form-input" placeholder="Enter admin password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Verify & Open Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Full Control Dashboard Modal -->
+  <div class="modal-backdrop" id="admin-panel-modal">
+    <div class="modal wide">
+      <button type="button" class="modal-close" onclick="closeModal('admin-panel-modal')">×</button>
+      <h3>GameBranch Admin Control</h3>
+      <p class="sub">Changes sync directly to your Google Sheet and go live for all users immediately.</p>
+
+      <!-- Backend & Config -->
+      <div class="ck-panel" style="margin-bottom: 18px; padding: 16px;">
+        <h4 style="font-size: .95rem; margin-bottom: 12px; color: var(--accent);">1. Backend Sheet URL & Public Razorpay Key</h4>
+        <div class="admin-grid">
+          <div class="form-group">
+            <label>Website Brand Name</label>
+            <input type="text" id="cfg-brand" class="form-input" placeholder="GAMEBRANCH">
+          </div>
+          <div class="form-group">
+            <label>Razorpay Key ID (Public Key)</label>
+            <input type="text" id="cfg-rzp-key" class="form-input" placeholder="rzp_test_... or rzp_live_...">
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label>Google Apps Script Web App URL (Backend Endpoint)</label>
+            <input type="url" id="cfg-sheet-url" class="form-input" placeholder="https://script.google.com/macros/s/.../exec">
+          </div>
+        </div>
+        <p style="font-size: .78rem; color: var(--dim); margin-bottom: 12px;">
+          Note: Admin Password, Razorpay Key Secret, actual Prices, and Google Drive Links are stored & verified inside your Google Sheet / Apps Script—not in this HTML file.
+        </p>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveSiteConfig()">Save & Sync Config</button>
+      </div>
+
+      <!-- Cards Manager -->
+      <div class="ck-panel" style="padding: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h4 style="font-size: .95rem; color: var(--accent);">2. Manage Cards (2:3 Size, Price, Drive Link)</h4>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="prepareNewCard()">+ Add Card</button>
+        </div>
+
+        <div id="admin-cards-list"></div>
+
+        <!-- Add / Edit Card Form -->
+        <form id="card-editor-form" onsubmit="saveCard(event)" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+          <input type="hidden" id="edit-card-id">
+          <div class="admin-grid">
+            <div class="form-group">
+              <label>Card Title (e.g. GTA 6 PC / GTA 6 Mods)</label>
+              <input type="text" id="edit-title" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label>Price (INR ₹)</label>
+              <input type="number" id="edit-price" class="form-input" min="1" required>
+            </div>
+            <div class="form-group">
+              <label>Badge Tag (e.g. PC PORT / MODS)</label>
+              <input type="text" id="edit-badge" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label>Google Drive Download Link (Sent to Sheet, Unlocked Post-Pay)</label>
+              <input type="url" id="edit-drive" class="form-input" placeholder="https://drive.google.com/..." required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Card Description</label>
+            <input type="text" id="edit-desc" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label>Upload 2:3 Poster Image (Synced to Sheet, ~50,000 char safe limit)</label>
+            <input type="file" id="edit-image-file" accept="image/*" class="form-input" onchange="handleImageUpload(event)">
+            <input type="hidden" id="edit-image-data">
+            <small style="color: var(--dim); font-size: .75rem;">2:3 portrait ratio recommended. Automatically fitted within safe sheet payload size without breaking layout.</small>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Save Card to Sheet</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // SECURITY ARCHITECTURE NOTE:
+    // - No Admin Password, No Razorpay Key Secret, and No Google Drive URLs
+    //   are hardcoded in this frontend HTML file.
+    // - Card prices & order amounts are created & verified server-side via the
+    //   Google Apps Script backend URL before unlocking any download link.
+    // =========================================================================
+
+    const SVG_POSTER_1 = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a082b"/><stop offset="50%" stop-color="#7d1f58"/><stop offset="100%" stop-color="#ff8a4c"/></linearGradient></defs><rect width="800" height="1200" fill="url(#g1)"/><circle cx="400" cy="450" r="205" fill="#ffd36e" opacity="0.85"/><text x="400" y="785" font-family="Arial,sans-serif" font-weight="900" font-size="76" fill="#ffffff" text-anchor="middle">GTA 6 PC</text><text x="400" y="850" font-family="monospace" font-size="28" fill="#ffd36e" text-anchor="middle">GAMEBRANCH · PARTNER ACCESS</text></svg>`);
+    const SVG_POSTER_2 = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200"><defs><linearGradient id="g2" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#0c0714"/><stop offset="55%" stop-color="#2b1454"/><stop offset="100%" stop-color="#ff4fa3"/></linearGradient></defs><rect width="800" height="1200" fill="url(#g2)"/><rect x="195" y="255" width="410" height="410" rx="38" fill="none" stroke="#ff8a4c" stroke-width="12"/><text x="400" y="785" font-family="Arial,sans-serif" font-weight="900" font-size="72" fill="#ffffff" text-anchor="middle">GTA 6 MODS</text><text x="400" y="850" font-family="monospace" font-size="28" fill="#ff8a4c" text-anchor="middle">CUSTOM & AI ENHANCED PACKS</text></svg>`);
+
+    // Replace this with your deployed Google Apps Script Web App URL once ready
+    const DEFAULT_BACKEND_URL = "https://script.google.com/macros/s/AKfycbz2jrT9X-QSTHutFJY37BmnRjY1fE1QvWIv-ibpoqaRDOHsTJaQNaePgCGKaZDN52OooA/exec";
+
+    let backendUrl = localStorage.getItem("gb_backend_url") || DEFAULT_BACKEND_URL;
+    let publicRzpKey = localStorage.getItem("gb_public_rzp_key") || "rzp_test_TWIvRZynOFtSW2";
+    let brandName = localStorage.getItem("gb_brand_name") || "GAMEBRANCH";
+
+    let publicCards = JSON.parse(localStorage.getItem("gb_public_cards")) || [
+      { id: "gta6-pc", title: "GTA 6 PC", badge: "PC EDITION", price: 499, desc: "Partner PC edition access. Unlocked automatically after server-verified payment.", image: SVG_POSTER_1 },
+      { id: "gta6-mods", title: "GTA 6 Mods", badge: "MOD PACK", price: 199, desc: "Custom & AI-assisted mod pack. Instant download link after payment verification.", image: SVG_POSTER_2 }
+    ];
+
+    let currentUser = JSON.parse(localStorage.getItem("gb_user_session")) || null;
+    let adminToken = sessionStorage.getItem("gb_admin_token") || "";
+    let unlockedLinks = JSON.parse(localStorage.getItem("gb_unlocked_links")) || {};
+    let pendingCardId = null;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3200);
+    }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    async function callBackend(payload) {
+      if (!backendUrl) {
+        throw new Error("Backend Google Sheet Web App URL is not configured yet.");
+      }
+      const res = await fetch(backendUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    // =========================================================================
+    // LIVE SYNC CATALOG FROM GOOGLE SHEET (1s / ON LOAD)
+    // =========================================================================
+    async function syncCatalogFromSheet(silent = true) {
+      if (!backendUrl) return;
+      try {
+        const data = await callBackend({ action: "GET_PUBLIC_CATALOG" });
+        if (data && data.ok) {
+          if (data.brandName) {
+            brandName = data.brandName;
+            localStorage.setItem("gb_brand_name", brandName);
+          }
+          if (data.rzpKey) {
+            publicRzpKey = data.rzpKey;
+            localStorage.setItem("gb_public_rzp_key", publicRzpKey);
+          }
+          if (Array.isArray(data.cards) && data.cards.length) {
+            publicCards = data.cards;
+            localStorage.setItem("gb_public_cards", JSON.stringify(publicCards));
+          }
+          updateHeader();
+          renderCards();
+          if (!silent) showToast("Synced latest prices & cards from Sheet.");
+        }
+      } catch (_) {}
+    }
+
+    function updateHeader() {
+      const mid = Math.ceil((brandName || "GAMEBRANCH").length / 2);
+      document.getElementById("site-brand-prefix").textContent = brandName.slice(0, mid);
+      document.getElementById("site-brand-suffix").textContent = brandName.slice(mid);
+      document.title = brandName + " — PC Hardware Benchmark & Mod Store";
+
+      const badge = document.getElementById("user-badge");
+      const authBtn = document.getElementById("btn-auth-top");
+      if (currentUser && currentUser.email) {
+        badge.style.display = "inline-block";
+        badge.textContent = currentUser.email;
+        authBtn.textContent = "Logout";
+        authBtn.onclick = () => {
+          currentUser = null;
+          localStorage.removeItem("gb_user_session");
+          updateHeader();
+          renderCards();
+          showToast("Logged out.");
+        };
+      } else {
+        badge.style.display = "none";
+        authBtn.textContent = "Login";
+        authBtn.onclick = openAuthModal;
+      }
+
+    }
+
+    // =========================================================================
+    // USER LOGIN (GMAIL + PASSWORD, NO OTP)
+    // =========================================================================
+    function openAuthModal() { openModal("auth-modal"); }
+
+    async function handleUserAuth(e) {
+      e.preventDefault();
+      const email = document.getElementById("auth-email").value.trim().toLowerCase();
+      const password = document.getElementById("auth-pass").value.trim();
+      if (!email || !password) return;
+
+      currentUser = { email, password };
+      localStorage.setItem("gb_user_session", JSON.stringify(currentUser));
+      updateHeader();
+      closeModal("auth-modal");
+      showToast("Logged in as " + email);
+
+      if (backendUrl) {
+        try { await callBackend({ action: "USER_LOGIN", email, password }); } catch (_) {}
+      }
+
+      if (pendingCardId) {
+        const cid = pendingCardId;
+        pendingCardId = null;
+        startVerifiedCheckout(cid);
+      }
+    }
+
+    // =========================================================================
+    // SECRET 5-TAP ADMIN ACCESS & SERVER-VERIFIED ADMIN PANEL
+    // =========================================================================
+    let tapCount = 0, tapTimer = null;
+    document.getElementById("secret-logo").addEventListener("click", () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 1800);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        if (adminToken) openAdminModal();
+        else openModal("admin-login-modal");
+      }
+    });
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById("admin-pass-input").value;
+      try {
+        const data = await callBackend({ action: "ADMIN_LOGIN", password: pass });
+        if (data && data.ok && data.token) {
+          adminToken = data.token;
+          sessionStorage.setItem("gb_admin_token", adminToken);
+          document.getElementById("admin-pass-input").value = "";
+          closeModal("admin-login-modal");
+          updateHeader();
+          openAdminModal();
+          showToast("Admin verified via Google Sheet!");
+        } else {
+          showToast(data.error || "Invalid Admin Password!");
+        }
+      } catch (err) {
+        showToast(err.message || "Backend connection failed.");
+      }
+    }
+
+    async function openAdminModal() {
+      document.getElementById("cfg-brand").value = brandName;
+      document.getElementById("cfg-rzp-key").value = publicRzpKey;
+      document.getElementById("cfg-sheet-url").value = backendUrl;
+      prepareNewCard();
+      openModal("admin-panel-modal");
+
+      if (backendUrl && adminToken) {
+        try {
+          const data = await callBackend({ action: "ADMIN_GET_ALL", token: adminToken });
+          if (data && data.ok && Array.isArray(data.cards)) {
+            publicCards = data.cards;
+          }
+        } catch (_) {}
+      }
+      renderAdminCardsList();
+    }
+
+    async function saveSiteConfig() {
+      const nextUrl = document.getElementById("cfg-sheet-url").value.trim();
+      const nextBrand = document.getElementById("cfg-brand").value.trim() || "GAMEBRANCH";
+      const nextKey = document.getElementById("cfg-rzp-key").value.trim() || publicRzpKey;
+
+      backendUrl = nextUrl;
+      brandName = nextBrand;
+      publicRzpKey = nextKey;
+
+      localStorage.setItem("gb_backend_url", backendUrl);
+      localStorage.setItem("gb_brand_name", brandName);
+      localStorage.setItem("gb_public_rzp_key", publicRzpKey);
+      updateHeader();
+
+      if (backendUrl && adminToken) {
+        try {
+          await callBackend({ action: "ADMIN_UPDATE_CONFIG", token: adminToken, brandName, rzpKey: publicRzpKey });
+          await syncCatalogFromSheet(true);
+        } catch (_) {}
+      }
+      showToast("Config saved & synced!");
+    }
+
+    function renderAdminCardsList() {
+      const wrap = document.getElementById("admin-cards-list");
+      wrap.innerHTML = publicCards.map(c => `
+        <div class="admin-item-row">
+          <div>
+            <strong>${c.title}</strong> <span style="color:var(--accent); font-family:var(--mono);">₹${c.price}</span>
+            <div style="font-size:.76rem; color:var(--muted);">ID: ${c.id} · ${c.badge}</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="editCard('${c.id}')">Edit</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteCard('${c.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function prepareNewCard() {
+      document.getElementById("edit-card-id").value = "";
+      document.getElementById("edit-title").value = "";
+      document.getElementById("edit-price").value = "";
+      document.getElementById("edit-badge").value = "MOD PACK";
+      document.getElementById("edit-drive").value = "";
+      document.getElementById("edit-desc").value = "";
+      document.getElementById("edit-image-file").value = "";
+      document.getElementById("edit-image-data").value = SVG_POSTER_2;
+    }
+
+    async function editCard(id) {
+      const c = publicCards.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById("edit-card-id").value = c.id;
+      document.getElementById("edit-title").value = c.title;
+      document.getElementById("edit-price").value = c.price;
+      document.getElementById("edit-badge").value = c.badge;
+      document.getElementById("edit-desc").value = c.desc;
+      document.getElementById("edit-image-data").value = c.image || SVG_POSTER_1;
+      document.getElementById("edit-drive").value = "";
+
+      if (backendUrl && adminToken) {
+        try {
+          const res = await callBackend({ action: "ADMIN_GET_CARD_SECRET", token: adminToken, cardId: id });
+          if (res && res.ok) document.getElementById("edit-drive").value = res.driveLink || "";
+        } catch (_) {}
+      }
+      showToast("Loaded card: " + c.title);
+    }
+
+    async function deleteCard(id) {
+      if (!backendUrl || !adminToken) {
+        showToast("Connect Google Sheet backend & login as Admin first.");
+        return;
+      }
+      const res = await callBackend({ action: "ADMIN_DELETE_CARD", token: adminToken, cardId: id });
+      if (res && res.ok) {
+        publicCards = publicCards.filter(x => x.id !== id);
+        localStorage.setItem("gb_public_cards", JSON.stringify(publicCards));
+        renderAdminCardsList();
+        renderCards();
+        showToast("Card deleted from Sheet!");
+      }
+    }
+
+    // Keep uploaded image safe within ~50,000 char sheet limit while preserving 2:3 look
+    function handleImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          let w = img.width, h = img.height;
+          const maxDim = 640;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+
+          let quality = 0.72;
+          let dataUrl = canvas.toDataURL("image/jpeg", quality);
+          while (dataUrl.length > 48000 && quality > 0.25) {
+            quality -= 0.08;
+            dataUrl = canvas.toDataURL("image/jpeg", quality);
+          }
+          document.getElementById("edit-image-data").value = dataUrl;
+          showToast("Image prepared (" + dataUrl.length + " chars) for Sheet!");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function saveCard(e) {
+      e.preventDefault();
+      if (!backendUrl || !adminToken) {
+        showToast("Please set Sheet Backend URL and login as Admin first.");
+        return;
+      }
+      const id = document.getElementById("edit-card-id").value || ("card-" + Date.now());
+      const payload = {
+        action: "ADMIN_SAVE_CARD",
+        token: adminToken,
+        card: {
+          id,
+          title: document.getElementById("edit-title").value.trim(),
+          price: Number(document.getElementById("edit-price").value),
+          badge: document.getElementById("edit-badge").value.trim(),
+          desc: document.getElementById("edit-desc").value.trim(),
+          driveLink: document.getElementById("edit-drive").value.trim(),
+          image: (document.getElementById("edit-image-data").value || SVG_POSTER_1).slice(0, 49500)
+        }
+      };
+
+      const res = await callBackend(payload);
+      if (res && res.ok) {
+        await syncCatalogFromSheet(true);
+        renderAdminCardsList();
+        prepareNewCard();
+        showToast("Card & price saved to Sheet!");
+      } else {
+        showToast(res.error || "Failed to save card.");
+      }
+    }
+
+    // =========================================================================
+    // STORE CARDS & SERVER-LOCKED RAZORPAY CHECKOUT
+    // =========================================================================
+    function renderCards() {
+      const container = document.getElementById("cards-container");
+      container.innerHTML = publicCards.map(c => {
+        const key = currentUser ? (currentUser.email + "::" + c.id) : null;
+        const link = key && unlockedLinks[key];
+
+        return `
+          <article class="product-card">
+            <div class="poster-2-3">
+              <img src="${c.image || SVG_POSTER_1}" alt="${c.title}">
+              <span class="poster-badge">${c.badge}</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${c.title}</h3>
+              <p class="card-desc">${c.desc}</p>
+              ${link ? `
+                <div class="unlocked-box">
+                  <span>✓ PAYMENT VERIFIED — UNLOCKED</span>
+                  <a href="${link}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="width:100%;">Open Google Drive Link ↗</a>
+                </div>
+              ` : `
+                <div class="card-footer">
+                  <div class="price-tag"><small>Exact Price</small>₹${c.price}</div>
+                  <button type="button" class="btn btn-primary" onclick="handleBuyClick('${c.id}')">Buy Now</button>
+                </div>
+              `}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function handleBuyClick(cardId) {
+      if (!currentUser || !currentUser.email) {
+        pendingCardId = cardId;
+        openAuthModal();
+        showToast("Login with Gmail & password first to buy.");
+        return;
+      }
+      startVerifiedCheckout(cardId);
+    }
+
+    async function startVerifiedCheckout(cardId) {
+      try {
+        // 1. Server creates locked Razorpay order using exact price from Google Sheet
+        const orderRes = await callBackend({
+          action: "CREATE_RAZORPAY_ORDER",
+          cardId: cardId,
+          email: currentUser.email
+        });
+
+        if (!orderRes || !orderRes.ok || !orderRes.orderId || !orderRes.amountPaise) {
+          showToast(orderRes.error || "Could not create verified Razorpay order.");
+          return;
+        }
+
+        const options = {
+          key: orderRes.keyId || publicRzpKey,
+          amount: orderRes.amountPaise, // Server-locked exact amount in paise (no ₹1 tampering)
+          currency: "INR",
+          order_id: orderRes.orderId,
+          name: brandName,
+          description: orderRes.title,
+          prefill: { email: currentUser.email },
+          theme: { color: "#ff8a4c" },
+          handler: async function (response) {
+            // 2. Server verifies payment signature using RAZORPAY_KEY_SECRET & releases Drive link
+            const verifyRes = await callBackend({
+              action: "VERIFY_PAYMENT_AND_UNLOCK",
+              cardId: cardId,
+              email: currentUser.email,
+              password: currentUser.password,
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature
+            });
+
+            if (verifyRes && verifyRes.ok && verifyRes.driveLink) {
+              const storageKey = currentUser.email + "::" + cardId;
+              unlockedLinks[storageKey] = verifyRes.driveLink;
+              localStorage.setItem("gb_unlocked_links", JSON.stringify(unlockedLinks));
+              renderCards();
+              showToast("Payment verified! Download link unlocked.");
+            } else {
+              showToast(verifyRes.error || "Payment verification failed.");
+            }
+          }
+        };
+
+        const rzp = new Razorpay(options);
+        rzp.open();
+      } catch (err) {
+        showToast(err.message || "Checkout error.");
+      }
+    }
+
+    // =========================================================================
+    // PC BENCHMARK & FPS ENGINE
+    // =========================================================================
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var gpuEl = $("gpu"), cpuEl = $("cpu"), ramTypeEl = $("ram-type"), stoEl = $("storage");
+      var preset = "1080p-low", ram = 16;
+
+      var REQ = {
+        "1080p-low":   { g: 44,  c: 60, r: 16, v: 6,  baseFps: 45 },
+        "series-s":    { g: 38,  c: 50, r: 16, v: 6,  baseFps: 30 },
+        "1080p-high":  { g: 60,  c: 65, r: 16, v: 8,  baseFps: 60 },
+        "xbox-parity": { g: 70,  c: 70, r: 32, v: 10, baseFps: 30 },
+        "1440p-high":  { g: 90,  c: 70, r: 32, v: 12, baseFps: 60 },
+        "4k-ultra":    { g: 150, c: 85, r: 32, v: 16, baseFps: 60 }
+      };
+      var STO = { "nvme-500": 1.5, "nvme-350": 1.3, "sata-350": 1.05, "ssd-250": 0.85, "hdd": 0.4 };
+      var STO_NAME = { "nvme-500": "NVMe Gen 4/5 · 500 GB+", "nvme-350": "NVMe Gen 3 · 350 GB+", "sata-350": "SATA SSD · 350 GB+", "ssd-250": "SSD · 250 GB", "hdd": "Mechanical HDD" };
+      var RING = 2 * Math.PI * 70;
+
+      var norm = function (s) { return s.toLowerCase().replace(/geforce|radeon|nvidia|amd|intel|core/g, "").replace(/[^a-z0-9]/g, ""); };
+      var escHtml = function (s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+
+      function picker(kind) {
+        var select = $(kind), input = $(kind + "-input"), list = $(kind + "-list"), box = $(kind + "-pick");
+        var items = [];
+        [].forEach.call(select.querySelectorAll("optgroup"), function (g) {
+          [].forEach.call(g.children, function (o) { items.push({ group: g.label, text: o.textContent, key: norm(o.textContent), index: o.index }); });
+        });
+        var shown = [], active = -1, open = false;
+        var current = function () { return select.options[select.selectedIndex].textContent; };
+        input.value = current();
+
+        function render(query) {
+          var words = query.toLowerCase().split(/\s+/).map(norm).filter(Boolean);
+          shown = items.filter(function (it) { return words.every(function (w) { return it.key.indexOf(w) >= 0; }); });
+          if (!shown.length) {
+            list.innerHTML = '<div class="pick-empty">No match found.</div>';
+            active = -1; return;
+          }
+          var html = "", group = null;
+          shown.forEach(function (it, i) {
+            if (it.group !== group) { group = it.group; html += '<div class="pick-group">' + escHtml(group) + "</div>"; }
+            html += '<div class="pick-opt" id="' + kind + '-o' + i + '" data-i="' + i + '" aria-selected="' + (it.index === select.selectedIndex) + '">' + escHtml(it.text) + "</div>";
+          });
+          list.innerHTML = html;
+          var sel = shown.findIndex(function (it) { return it.index === select.selectedIndex; });
+          setActive(words.length ? 0 : Math.max(0, sel));
+        }
+        function setActive(i) {
+          var old = list.querySelector(".pick-opt.active");
+          if (old) old.classList.remove("active");
+          active = i;
+          var el = $(kind + "-o" + i);
+          if (el) { el.classList.add("active"); el.scrollIntoView({ block: "nearest" }); }
+        }
+        function openList(keepText) {
+          if (open) return; open = true; box.classList.add("open"); list.hidden = false;
+          input.placeholder = input.dataset.ph;
+          if (!keepText) input.value = "";
+          render(input.value);
+        }
+        function closeList(restore) {
+          if (!open) return; open = false; box.classList.remove("open"); list.hidden = true;
+          input.placeholder = "";
+          if (restore !== false) input.value = current();
+        }
+        function choose(i) {
+          var it = shown[i]; if (!it) return;
+          select.selectedIndex = it.index; input.value = it.text;
+          closeList(false); select.dispatchEvent(new Event("change"));
+        }
+        input.addEventListener("focus", function () { openList(false); });
+        input.addEventListener("click", function () { openList(false); });
+        input.addEventListener("input", function () { if (!open) openList(true); else render(input.value); });
+        input.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault(); if (!open) return openList();
+            if (shown.length) setActive((active + (e.key === "ArrowDown" ? 1 : -1) + shown.length) % shown.length);
+          } else if (e.key === "Enter" && open) { e.preventDefault(); choose(active); }
+          else if (e.key === "Escape" && open) { e.preventDefault(); closeList(); }
+        });
+        list.addEventListener("mousedown", function (e) { e.preventDefault(); });
+        list.addEventListener("click", function (e) { var o = e.target.closest(".pick-opt"); if (o) { choose(+o.dataset.i); input.blur(); } });
+        list.addEventListener("mousemove", function (e) { var o = e.target.closest(".pick-opt"); if (o && +o.dataset.i !== active) setActive(+o.dataset.i); });
+        input.addEventListener("blur", function () { setTimeout(function () { if (document.activeElement !== input) closeList(); }, 120); });
+        document.addEventListener("pointerdown", function (e) { if (open && !box.contains(e.target)) { closeList(); input.blur(); } });
+      }
+      picker("gpu"); picker("cpu");
+
+      $("targets").addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-v]"); if (!b) return;
+        $("targets").querySelectorAll("button[data-v]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        preset = b.dataset.v; calc();
+      });
+
+      var SIZES = [4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64, 96, 128];
+      var range = $("ram-range"), own = $("ram-own");
+      function showRam(index) {
+        var pct = (index / (SIZES.length - 1)) * 100;
+        range.value = index; range.style.setProperty("--p", pct + "%");
+        [].forEach.call(document.querySelectorAll(".ram-scale span"), function (s) {
+          var i = +s.dataset.i;
+          s.style.left = "calc(11px + (100% - 22px) * " + i / (SIZES.length - 1) + ")";
+          s.classList.toggle("on", i === index && SIZES[i] === ram);
+        });
+      }
+      range.addEventListener("input", function () { ram = SIZES[+range.value]; own.value = ram; showRam(+range.value); calc(); });
+      own.addEventListener("input", function () {
+        var v = parseInt(own.value, 10);
+        if (!v || v < 2 || v > 1024) return;
+        ram = v;
+        var best = 0; SIZES.forEach(function (s, i) { if (Math.abs(s - v) < Math.abs(SIZES[best] - v)) best = i; });
+        showRam(best); calc();
+      });
+      own.addEventListener("blur", function () { own.value = ram; });
+      showRam(4);
+
+      [gpuEl, cpuEl, ramTypeEl, stoEl].forEach(function (el) { el.addEventListener("change", calc); });
+
+      function part(key, name, ratio, state, tag) {
+        $("p-" + key + "-name").textContent = name;
+        var t = $("p-" + key + "-tag"); t.textContent = tag; t.className = "c-" + state;
+        var bar = $("p-" + key + "-bar"); bar.className = state;
+        bar.style.width = Math.max(4, Math.min(100, ratio / 1.6 * 100)) + "%";
+      }
+      var label = function (el) { return el.options[el.selectedIndex].text; };
+      var state = function (ratio) { return ratio >= 1 ? "ok" : ratio >= 0.8 ? "warn" : "bad"; };
+
+      function calc() {
+        var gv = gpuEl.value.split("|"), gs = +gv[0], vram = +gv[1];
+        var cs = +cpuEl.value.split("|")[0];
+        var rt = ramTypeEl.value, sv = stoEl.value, q = REQ[preset];
+
+        var gR = gs / q.g, cR = cs / q.c, rR = ram / q.r, sR = STO[sv];
+        var gS = state(gR), cS = state(cR);
+
+        part("gpu", label(gpuEl), gR, gS, { ok: gR >= 1.5 ? "Plenty of headroom" : "Meets target", warn: "Borderline", bad: "Below spec" }[gS]);
+        part("cpu", label(cpuEl), cR, cS, { ok: cR >= 1.3 ? "Plenty of headroom" : "Meets target", warn: "Borderline", bad: "Below spec" }[cS]);
+
+        var rS = ram >= q.r ? "ok" : ram >= 16 ? "warn" : "bad";
+        part("ram", ram + " GB " + (rt.indexOf("ddr5") >= 0 ? "DDR5" : "DDR4"), rR, rS, ram >= q.r ? (ram >= 32 ? "Recommended" : "Meets min") : ram >= 16 ? "May stutter" : "Under 16 GB");
+
+        var sS = sv.indexOf("nvme") >= 0 || sv === "sata-350" ? "ok" : sv === "ssd-250" ? "warn" : "bad";
+        part("sto", STO_NAME[sv], sR, sS, { "nvme-500": "Fast NVMe", "nvme-350": "Fast NVMe", "sata-350": "Adequate SSD", "ssd-250": "Tight space", "hdd": "HDD too slow" }[sv]);
+
+        var box = $("vram-box"), vShort = vram < q.v, vBad = vram < Math.min(6, q.v) || vram <= q.v / 2;
+        if (vShort) {
+          box.hidden = false;
+          $("vram-msg").textContent = vram + " GB, this target wants " + q.v + " GB+. " + (vBad ? "Expect crashes or missing textures." : "Lower texture quality or use DLSS/FSR.");
+        } else { box.hidden = true; }
+
+        var ratio = Math.min(gR, cR, rR, sR);
+        $("ring-pct").textContent = ratio >= 2 ? "200%+" : Math.round(ratio * 100) + "%";
+        $("ring").style.strokeDashoffset = RING * (1 - Math.min(1, ratio));
+
+        var bottleneck = Math.min(gR, cR);
+        var estFps = Math.round(q.baseFps * bottleneck);
+        if (vBad) estFps = Math.round(estFps * 0.65);
+        var fpsLow = Math.max(12, Math.round(estFps * 0.88));
+        var fpsHigh = Math.max(18, Math.round(estFps * 1.12));
+        $("fps-est").textContent = "Est. ~" + fpsLow + "–" + fpsHigh + " FPS" + (gR < 1 ? " (with DLSS/FSR)" : "");
+
+        var bad = gS === "bad" || cS === "bad" || ram < 16 || sv === "hdd" || vBad;
+        var border = !bad && (gS === "warn" || cS === "warn" || ram < q.r || sv === "ssd-250" || vShort);
+        var optimal = gR >= 1.3 && cR >= 1 && ram >= 32 && sv.indexOf("nvme") >= 0;
+
+        var t = $("vd-title"), d = $("vd-desc");
+        if (bad) { t.className = "verdict bad"; t.textContent = "Below minimum specs"; d.textContent = "One or more parts are well under this target. Expect severe issues, or pick a lower target."; }
+        else if (border) { t.className = "verdict warn"; t.textContent = "Borderline: low settings"; d.textContent = "You may need DLSS/FSR and lower settings for a stable frame rate."; }
+        else if (optimal) { t.className = "verdict ok"; t.textContent = "Ready: with headroom"; d.textContent = "Your rig clears this target comfortably."; }
+        else { t.className = "verdict ok"; t.textContent = "Meets target"; d.textContent = "Your PC has the hardware for this performance target."; }
+      }
+      calc();
+    })();
+
+    updateHeader();
+    renderCards();
+    syncCatalogFromSheet(true);
+    setInterval(() => syncCatalogFromSheet(true), 1000);
+  </script>
+</body>
+</html>
